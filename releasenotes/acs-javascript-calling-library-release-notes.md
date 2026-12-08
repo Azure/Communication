@@ -10,6 +10,122 @@ If you are working with **Teams users**, please follow the `Teams identities` do
 - [Teams Identities quick start](https://docs.microsoft.com/en-us/azure/communication-services/quickstarts/voice-video-calling/get-started-with-voice-video-calling-custom-teams-client)
 - [Teams Identities object model](https://docs.microsoft.com/en-us/azure/communication-services/quickstarts/voice-video-calling/get-started-with-voice-video-calling-custom-teams-client#azure-communication-services-calling-web-sdk-object-model)
 
+## 2.2.0-beta.1 (2026-11-11)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/2.2.0-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/2.2.0-beta.1)\
+### Bug Fixes
+- `CallAgent` and `TeamsCallAgent`: when token refresh retries are exhausted, `connectionState` now changes to 'Disconnected' with reason 'invalidToken' right away, instead of waiting for the signaling connections to report the failure. Token requests made after the agent is disposed are rejected.
+### Known issues
+- The Teams identity fix for calls transferred to a phone number, shipped in 2.1.1-beta.1, is not included in this release.
+
+## 2.1.1-beta.1 (2026-11-03)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/2.1.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/2.1.1-beta.1)
+### Bug Fixes
+- Teams identities: fixed starting a call that was transferred to a phone number, so that the user's calling policies are evaluated for the transfer target.
+
+## 2.1.0-beta.1 (2026-10-28)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/2.1.0-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/2.1.0-beta.1)
+### Bug Fixes
+- Local audio stream errors that the SDK does not recognize now keep the original media `subCode`, instead of a generic unknown-error `subCode`.
+
+## 2.0.0 (2026-09-24)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/2.0.0](https://www.npmjs.com/package/@azure/communication-calling/v/2.0.0)
+### Breaking changes and upgrade notes
+- The `@azure/communication-common` dependency now requires `^2.5.0` (was `^2.4.0`). `@azure/communication-common` 2.5.0 requires Node.js 22 or later (`engines.node >= 22.0.0`). Package managers that enforce engine checks (for example, Yarn 1 by default, or npm with `engine-strict`) can fail to install on Node.js versions earlier than 22.
+- No public API was removed or changed compared with 1.46.1.
+### New Features
+- User Facing Diagnostics: added the `microphoneNotMuteButSilent` media diagnostic (`LatestMediaDiagnostics`). It is raised to `true` when the microphone is not muted but the captured audio energy is below a threshold. It is raised to `false` when the energy returns to or above the threshold.
+
+## 1.48.1-beta.1 (2026-09-21)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.48.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.48.1-beta.1)
+### Upgrade notes
+- The `@azure/communication-common` dependency now requires `^2.5.0`, which requires Node.js 22 or later. See the 2.0.0 note.
+### New Features
+- User Facing Diagnostics: added the `microphoneNotMuteButSilent` media diagnostic.
+
+## 1.47.1-beta.1 (2026-08-21)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.47.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.47.1-beta.1)
+### Bug Fixes
+- Fixed an issue where `CallAgent.connectionState` could report a stale value when the connection was established before the `CallAgent` finished subscribing to connection events.
+- Security: updated the bundled axios to 1.19.0 (from 1.15.0), and pinned `@microsoft/applicationinsights-core-js` 3.4.3, follow-redirects 1.16.0 and form-data 4.0.6.
+### Other changes
+- `PropertyChangedEventWithArgs<TValue, TReason>` now defaults `TReason` to `void`, so the second type argument is optional. This does not break existing code.
+
+## 1.46.1 (2026-08-25)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.46.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.46.1)
+### Bug Fixes
+- Captions: fixed an issue where captions could stop arriving when the captions data source changed during a call. The SDK now recovers automatically.
+- Captions: fixed an issue where captions could stop after the captions kind changed from `Captions` to `TeamsCaptions`.
+- PowerPoint Live: fixed navigation to the first slide, and improved media synchronization for ACS attendees.
+- Fixed an issue where `CallAgent.connectionState` could report a stale value when the connection was established before the `CallAgent` finished subscribing to connection events.
+- Security: updated the bundled axios to 1.19.0 (from 1.15.0), and pinned `@microsoft/applicationinsights-core-js` 3.4.3, follow-redirects 1.16.0 and form-data 4.0.6.
+### Other changes
+- `PropertyChangedEventWithArgs<TValue, TReason>` now defaults `TReason` to `void`, so the second type argument is optional. This does not break existing code.
+
+## 1.46.2-beta.1 (2026-07-09)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.46.2-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.46.2-beta.1)
+### Bug Fixes
+- Virtual desktop (VDI): the Citrix and Azure Virtual Desktop WebRTC-redirection configuration now uses the configured CDN URL, instead of deriving it from the application URL.
+  
+## 1.46.1-beta.1 (2026-07-08)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.46.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.46.1-beta.1)
+### Other changes
+- No public API changes.
+
+## 1.45.1-beta.1 (2026-06-03)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.45.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.45.1-beta.1)
+### Breaking changes (beta)
+- Removed the beta voice isolation audio effect that was added in 1.44.1-beta.1 (`VoiceIsolationEffect`, `VoiceIsolationEffectName`, `AudioEffectsStartConfig.voiceIsolation`, `AudioEffectsStopConfig.voiceIsolation` and `ActiveAudioEffects.voiceIsolation`).
+### New Features
+- Virtual desktop (VDI): added support for the Citrix adaptive transport for WebRTC redirection.
+### Bug Fixes
+- Captions: fixed an issue where captions could stop after the captions kind changed from `Captions` to `TeamsCaptions`.
+- PowerPoint Live: fixed navigation to the first slide, and improved media synchronization for ACS attendees.
+
+## 1.44.2-beta.1 (2026-05-26)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.44.2-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.44.2-beta.1)
+### Other changes
+- No public API changes.
+
+## 1.44.1-beta.1 (2026-05-07)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.44.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.44.1-beta.1)
+### New Features
+- Audio effects (beta): added a voice isolation effect (`VoiceIsolationEffect`), configured through `AudioEffectsStartConfig.voiceIsolation`. This API was removed in 1.45.1-beta.1.
+### Bug Fixes
+- Captions: fixed an issue where captions could stop arriving when the captions data source changed during a call.
+- Security: updated the bundled lodash.
+
+## 1.43.2-beta.2 (2026-04-15)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.43.2-beta.2](https://www.npmjs.com/package/@azure/communication-calling/v/1.43.2-beta.2)
+### Bug Fixes
+- Security: updated the bundled axios from 1.8.4 to 1.15.0.
+  
+## 1.43.1 (2026-04-14)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.43.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.43.1)
+### Bug Fixes
+- Security: updated the bundled axios from 1.8.4 to 1.15.0.
+- PowerPoint Live: updated the bundled PowerPoint Live component.
+### Other changes
+- Added the exported enum `DevicePermissionAccess` (`granted`, `denied`, `prompt`).
+
+## 1.43.1-beta.1 (2026-03-05)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.43.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.43.1-beta.1)
+### Bug Fixes
+- When the device has no microphone, the SDK now reports this as an expected "no input device" condition instead of a generic device-unavailable error.
+### Other changes
+- Added the exported enum `DevicePermissionAccess` (`granted`, `denied`, `prompt`).
+
+## 1.42.1 (2026-02-25)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.42.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.42.1)
+### New Features
+- PowerPoint Live: added support for the updated PowerPoint Live event format used by Teams meetings.
+### Bug Fixes
+- PowerPoint Live: fixed an issue where attendees did not follow the presenter back to the first slide.
+
+## 1.42.2-beta.1 (2026-02-06)
+- Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.42.2-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.42.2-beta.1)
+### Bug Fixes
+- Fixed captions when the SDK runs in a virtual desktop (VDI) environment.
+
 ## 1.42.1-beta.1 (2025-01-06)
 - Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/1.42.1-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/1.42.1-beta.1)
 ### New Features
