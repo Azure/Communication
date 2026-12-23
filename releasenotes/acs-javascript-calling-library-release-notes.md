@@ -10,6 +10,24 @@ If you are working with **Teams users**, please follow the `Teams identities` do
 - [Teams Identities quick start](https://docs.microsoft.com/en-us/azure/communication-services/quickstarts/voice-video-calling/get-started-with-voice-video-calling-custom-teams-client)
 - [Teams Identities object model](https://docs.microsoft.com/en-us/azure/communication-services/quickstarts/voice-video-calling/get-started-with-voice-video-calling-custom-teams-client#azure-communication-services-calling-web-sdk-object-model)
 
+## 2.3.0-beta.1 (2026-12-23)
+
+- Available on npm: [`@azure/communication-calling@2.3.0-beta.1`](https://www.npmjs.com/package/@azure/communication-calling/v/2.3.0-beta.1)
+
+### Bug Fixes
+
+- **Teams identities:** Restored the fix for calls transferred to a phone number. The SDK now evaluates Teams calling policies for the transfer destination.
+- **Audio volume:** Calling `LocalAudioStream.getVolume()` from an `audioSourceChanged` handler now binds the volume indicator to the new audio source. Subscribe to `levelChanged` again on the returned indicator. The SDK also stops monitoring remote audio volume when a stream is removed, even if monitoring is still starting.
+- **Camera and microphone:** Fixed cases where a slow browser permission check could stall a device request or an older device list could overwrite a newer one.
+- **Screen sharing:** Fixed bandwidth adaptation when sharing with the camera off, including when the camera is turned off during a share.
+- **Call cleanup:** Fixed an issue where the SDK could start reconnecting media after a call had begun ending.
+- **Security:** Updated the bundled Axios dependency from `1.19.0` to `1.20.0`.
+
+### Compatibility
+
+- The SDK now rejects WebRTC offers that use only SDES-SRTP and do not include a DTLS fingerprint.
+- No public beta API signatures changed.
+
 ## 2.2.0-beta.1 (2026-11-11)
 - Available in NPM - [https://www.npmjs.com/package/@azure/communication-calling/v/2.2.0-beta.1](https://www.npmjs.com/package/@azure/communication-calling/v/2.2.0-beta.1)\
 ### Bug Fixes
